@@ -261,19 +261,6 @@ fetch(newsApiURL)
 }
 
 
-// JOKES
-async function fetchJokes(){
-    try{
-        const response = await fetch(jokeAPIUrl);
-        const data = await response.json();
-       //console.log(data);
-       jokeText.textContent = data.joke;
-    }catch(error){
-        console.log(error);
-    }
-}
-
-jokeBtn.addEventListener('click', fetchJokes);
 
 
 
@@ -292,7 +279,7 @@ async function loadNews() {
         const data = await res.json();
 
         // Keep only articles that have an image
-        console.log(data);
+        // console.log(data);
        newsArticles = data.results.filter(a => a.image_url);
 
         if (newsArticles.length === 0) {
@@ -352,10 +339,33 @@ async function getQuote() {
 getQuote();
 
  
+// book of mornmon
+async function getStatus() {
+  const response = await fetch("https://raw.githubusercontent.com/christianfurr/bom_api/refs/heads/master/bok.json");
+  const data = await response.json();
+  console.log(data);
+}
+
+getStatus();
 
 
 
- 
+
+ // JOKES
+async function fetchJokes(){
+    try{
+       // const response = await fetch(jokeAPIUrl);
+        const response = await fetch("https://raw.githubusercontent.com/christianfurr/bom_api/refs/heads/master/bok.json");
+        const data = await response.json();
+       //console.log(data);
+       jokeText.textContent = data.books.chapters.heading;
+    }catch(error){
+        console.log(error);
+    }
+}
+
+jokeBtn.addEventListener('click', fetchJokes);
+
   
 
 
@@ -368,10 +378,10 @@ getQuote();
 
 
 
-loadNews();
+// loadNews();
 
-loadWeather();
-fetchJokes();
+// loadWeather();
+// fetchJokes();
 
 
 
